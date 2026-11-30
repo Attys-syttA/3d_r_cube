@@ -438,7 +438,7 @@ export function App() {
         <header className="hud-header">
           <div>
             <p className="eyebrow">3D R Cube</p>
-            <h1>R-CUBE</h1>
+            <h1 dangerouslySetInnerHTML={{ __html: new URLSearchParams(window.location.search).get("title") ?? "R-CUBE" }} />
           </div>
           <div className="header-actions" aria-label="Hang vezerlesek">
             <button

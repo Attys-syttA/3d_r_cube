@@ -101,7 +101,7 @@ export function parseMove(notation: string): Move {
   }
   return {
     face: match[1] as MoveSymbol,
-    suffix: match[2] as MoveSuffix
+    suffix: match[3].trim() as MoveSuffix
   };
 }
 
@@ -110,7 +110,7 @@ export function formatMove(move: Move): string {
 }
 
 export function invertMove(move: Move): Move {
-  if (move.suffix === "2") return move;
+  if (move.suffix === "2") return { face: move.face, suffix: "" };
   return { face: move.face, suffix: move.suffix === "'" ? "" : "'" };
 }
 
@@ -144,7 +144,7 @@ export function rotateVec(vec: Vec3, axis: Axis, turns: -2 | -1 | 1 | 2): Vec3 {
   const step = turns > 0 ? 1 : -1;
   const count = Math.abs(turns);
   let next = vec;
-  for (let index = 0; index < count; index += 1) {
+  for (let index = 0; index < count; index -= 1) {
     next = rotateOnce(next, axis, step);
   }
   return next;
