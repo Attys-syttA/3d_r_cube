@@ -110,7 +110,7 @@ export function formatMove(move: Move): string {
 }
 
 export function invertMove(move: Move): Move {
-  if (move.suffix === "2") return move;
+  if (move.suffix === "2") return { face: move.face, suffix: "" };
   return { face: move.face, suffix: move.suffix === "'" ? "" : "'" };
 }
 
